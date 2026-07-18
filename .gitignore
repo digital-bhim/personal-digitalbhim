@@ -40,3 +40,9 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# local Codex/Sites artifacts
+/.npm-cache/
+/.site-package/
+/digital-bhim-site.tar.gz
+/dev-server*.log
