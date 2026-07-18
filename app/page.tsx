@@ -31,6 +31,8 @@ import {
   Sparkles,
   Star,
   Target,
+  Sun,
+  Moon,
   Users,
   Workflow,
   X,
@@ -44,7 +46,7 @@ type ContactForm = {
   message: string;
 };
 
-const navItems = ["About", "Expertise", "Services", "Portfolio", "Skills", "Contact"];
+const navItems = ["About", "Expertise", "Services", "Portfolio", "Skills", "Blog", "Contact"];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -102,6 +104,14 @@ const projects = [
     result: "12 hours saved weekly",
     text: "A repeatable content production system for planning, writing, editing, designing, and publishing with less manual work.",
   },
+];
+
+const projectFilters = ["All", "Lead Generation", "Performance Marketing", "Automation"];
+
+const blogPosts = [
+  { title: "Where AI actually helps a small marketing team", date: "June 18, 2026", tag: "AI Strategy", text: "A practical guide to choosing AI workflows that save time and improve decisions." },
+  { title: "The simple Meta Ads signal most teams miss", date: "May 29, 2026", tag: "Paid Growth", text: "How to turn campaign data into better creative tests, audiences, and offers." },
+  { title: "Build a lead follow-up system that feels human", date: "May 08, 2026", tag: "Automation", text: "A clear framework for responding faster without losing trust or personality." },
 ];
 
 const skills = [
@@ -166,6 +176,8 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [activeFaq, setActiveFaq] = useState(0);
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [lightMode, setLightMode] = useState(false);
   const { register, handleSubmit, reset, formState: { errors } } = useForm<ContactForm>();
 
   function onSubmit(data: ContactForm) {
@@ -179,7 +191,7 @@ export default function Home() {
   }
 
   return (
-    <main id="top">
+    <main id="top" className={lightMode ? "light-mode" : ""}>
       <header className="site-header">
         <nav className="shell nav" aria-label="Primary navigation">
           <a className="brand" href="#top" aria-label="Digital Bhim home">
@@ -188,6 +200,9 @@ export default function Home() {
           </a>
           <button className="icon-button menu-toggle" type="button" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+          <button className="theme-toggle" type="button" aria-label="Toggle color theme" onClick={() => setLightMode(!lightMode)}>
+            {lightMode ? <Moon size={16} /> : <Sun size={16} />}
           </button>
           <div className={`nav-links ${menuOpen ? "open" : ""}`}>
             {navItems.map((item) => (
@@ -339,8 +354,11 @@ export default function Home() {
             <h2>Project placeholders ready for real results.</h2>
             <p>These cards are prepared so future case studies can be swapped in cleanly as client work is published.</p>
           </Reveal>
+          <div className="filter-row" role="group" aria-label="Filter portfolio projects">
+              {projectFilters.map((filter) => <button type="button" className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)} key={filter}>{filter}</button>)}
+          </div>
           <div className="portfolio-grid">
-            {projects.map((project, index) => (
+            {projects.filter((project) => activeFilter === "All" || project.category === activeFilter).map((project, index) => (
               <Reveal className="project-card" key={project.name}>
                 <div className={`project-image project-${index + 1}`} role="img" aria-label={`${project.name} project visual`}>
                   <BarChart3 size={38} />
@@ -429,6 +447,19 @@ export default function Home() {
               {activeFaq === index && <p>{answer}</p>}
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section id="blog" className="section shell blog-section">
+        <Reveal className="section-head">
+          <span>10 / Blog</span>
+          <h2>Notes on AI, marketing, and momentum.</h2>
+          <p>Short, useful ideas for founders and teams building a more intelligent growth engine.</p>
+        </Reveal>
+        <div className="blog-grid">
+          {blogPosts.map((post) => <Reveal className="blog-card glass-card" key={post.title}>
+            <span>{post.tag}</span><small>{post.date}</small><h3>{post.title}</h3><p>{post.text}</p><a href="#contact">Read article <ArrowUpRight size={16} /></a>
+          </Reveal>)}
         </div>
       </section>
 
