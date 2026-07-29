@@ -1,104 +1,76 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://digitalbhim.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digitalbhim.com";
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Bhim Tamang",
-  jobTitle: "AI Marketing Expert and AI Marketing Consultant",
-  email: "mail.@digitalbhim.com",
-  telephone: "9813815784",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kispang-2",
-    addressCountry: "NP",
-  },
-  url: siteUrl,
-  sameAs: ["https://linkedin.com/", "https://facebook.com/", "https://instagram.com/", "https://github.com/", "https://x.com/"],
-};
-
-const serviceSchema = {
+const professionalServiceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Digital Bhim",
+  name: "Bhim Tamang AI Marketing Consultation",
+  url: siteUrl,
+  image: `${siteUrl}/og.png`,
   founder: {
     "@type": "Person",
     name: "Bhim Tamang",
+    jobTitle: "AI Marketing Expert and Consultant",
+    email: "mail.@digitalbhim.com",
+    telephone: "9813815784",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Kispang-2",
+    },
   },
-  url: siteUrl,
   areaServed: "Global",
-  email: "mail.@digitalbhim.com",
-  telephone: "9813815784",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Kispang-2",
-    addressCountry: "NP",
-  },
   serviceType: [
-    "AI Marketing Consultation",
-    "AI Business Automation",
+    "AI Marketing Strategy",
     "Meta Ads Management",
-    "Lead Generation",
-    "SEO Optimization",
-    "Performance Marketing",
+    "Social Media Marketing",
+    "AI Content Creation",
+    "Marketing Automation",
+    "Digital Marketing Consultation",
+    "Customer Research",
+    "Campaign Analysis",
   ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Bhim Tamang | AI Marketing Expert and Consultant",
-    template: "%s | Digital Bhim",
-  },
+  title: "Bhim Tamang | AI Marketing Expert and Consultant",
   description:
-    "Premium AI marketing portfolio for Bhim Tamang, an AI Marketing Expert and Consultant helping businesses grow with AI strategy, Meta Ads, automation, SEO, and lead generation.",
+    "Bhim Tamang helps businesses grow through AI-powered marketing, Meta advertising, content strategy, automation, and digital marketing consultation.",
   keywords: [
     "Bhim Tamang",
-    "Digital Bhim",
     "AI Marketing Expert",
     "AI Marketing Consultant",
-    "Meta Ads Nepal",
-    "Lead Generation",
+    "Meta Ads Management",
     "Marketing Automation",
-    "AI Business Automation",
-    "SEO Optimization",
+    "Digital Marketing Consultation",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Bhim Tamang | AI Marketing Expert and Consultant",
-    description: "Helping businesses grow faster using AI-powered marketing strategies.",
+    description:
+      "AI-powered marketing, Meta advertising, content strategy, automation, and digital marketing consultation for business growth.",
     url: siteUrl,
-    siteName: "Digital Bhim",
+    siteName: "Bhim Tamang",
     type: "website",
-    locale: "en_US",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Digital Bhim social preview for Bhim Tamang, AI Marketing Expert",
+        alt: "Bhim Tamang AI Marketing Expert and Consultant portfolio preview",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Bhim Tamang | AI Marketing Expert and Consultant",
-    description: "AI strategy, automation, Meta Ads, SEO, and lead generation for modern business growth.",
+    description:
+      "Bhim Tamang helps businesses grow through AI-powered marketing, Meta advertising, content strategy, automation, and consultation.",
     images: ["/og.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
   icons: {
     icon: "/favicon.svg",
@@ -112,7 +84,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([personSchema, serviceSchema]) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }}
         />
       </body>
     </html>

@@ -1,528 +1,571 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { useForm } from "react-hook-form";
+import { FormEvent, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
-  Bot,
   BrainCircuit,
+  BriefcaseBusiness,
   CalendarCheck,
   CheckCircle2,
-  ChevronDown,
-  Briefcase,
-  Camera,
-  Code,
-  Download,
-  Gauge,
+  ClipboardCheck,
   LineChart,
   Mail,
   MapPin,
   Megaphone,
   Menu,
-  MessageCircle,
-  MousePointerClick,
+  MessageSquareText,
+  PenTool,
   Phone,
-  Rocket,
+  PieChart,
   Search,
   Send,
+  ShieldCheck,
   Sparkles,
-  Star,
   Target,
-  Sun,
-  Moon,
-  Users,
+  UsersRound,
+  WandSparkles,
   Workflow,
   X,
 } from "lucide-react";
 
-type ContactForm = {
-  name: string;
-  email: string;
-  phone?: string;
-  company?: string;
-  message: string;
-};
+type FormState = "idle" | "loading" | "success" | "error";
 
-const navItems = ["About", "Expertise", "Services", "Portfolio", "Skills", "Blog", "Contact"];
+const navItems = [
+  ["Home", "top"],
+  ["About", "about"],
+  ["Services", "services"],
+  ["Skills", "skills"],
+  ["Projects", "projects"],
+  ["Process", "process"],
+  ["Contact", "contact"],
+];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const expertise = [
-  { title: "AI Marketing", icon: BrainCircuit, text: "AI-assisted research, positioning, content systems, campaign ideation, and conversion workflows." },
-  { title: "Marketing Automation", icon: Workflow, text: "Lead capture, follow-up, segmentation, reporting, and AI workflow automation for lean teams." },
-  { title: "Lead Generation", icon: Target, text: "Offers, funnels, forms, and paid acquisition flows built to attract higher-intent prospects." },
-  { title: "Meta Ads", icon: Megaphone, text: "Facebook and Instagram ad structures, creative testing, retargeting, and performance optimization." },
-  { title: "SEO and Analytics", icon: Search, text: "Search-friendly content, tracking clarity, dashboards, and growth insights leaders can act on." },
-  { title: "Business Consultation", icon: Users, text: "Practical strategy sessions that connect AI, marketing, sales, and business goals." },
+const highlights = [
+  ["AI-Powered Strategies", BrainCircuit],
+  ["Business Growth Focus", Target],
+  ["Data-Driven Decisions", LineChart],
+  ["Personalized Consultation", MessageSquareText],
 ];
 
 const services = [
-  { title: "AI Marketing Consultation", icon: Sparkles, text: "A focused advisory sprint to identify where AI can improve acquisition, conversion, and operations." },
-  { title: "AI Business Automation", icon: Bot, text: "Automated workflows for lead handling, customer replies, content production, and internal reporting." },
-  { title: "Marketing Strategy", icon: Rocket, text: "A clear growth roadmap covering audience, offer, channels, messaging, funnel, and metrics." },
-  { title: "Meta Ads Management", icon: MousePointerClick, text: "Campaign planning, creative testing, audience strategy, conversion tracking, and weekly optimization." },
-  { title: "Performance Marketing", icon: Gauge, text: "ROI-focused growth experiments across paid media, landing pages, analytics, and sales handoff." },
-  { title: "SEO Optimization", icon: LineChart, text: "Technical, content, and local SEO guidance to build durable organic visibility." },
+  {
+    title: "AI Marketing Strategy",
+    icon: BrainCircuit,
+    text: "Develop customized AI-powered marketing plans based on business goals, audience needs, and market opportunities.",
+  },
+  {
+    title: "Meta Ads Management",
+    icon: Megaphone,
+    text: "Plan, create, manage, and optimize Facebook and Instagram advertising campaigns.",
+  },
+  {
+    title: "Social Media Marketing",
+    icon: UsersRound,
+    text: "Develop content strategies that help businesses build awareness, engagement, and customer relationships.",
+  },
+  {
+    title: "AI Content Creation",
+    icon: PenTool,
+    text: "Use artificial intelligence to support content research, copywriting, social media posts, advertisements, and campaign ideas.",
+  },
+  {
+    title: "Marketing Automation",
+    icon: Workflow,
+    text: "Help businesses automate repetitive marketing tasks, customer follow-ups, lead nurturing, and communication.",
+  },
+  {
+    title: "Digital Marketing Consultation",
+    icon: MessageSquareText,
+    text: "Provide practical marketing advice, campaign reviews, business growth strategies, and personalized recommendations.",
+  },
+  {
+    title: "Customer Research",
+    icon: Search,
+    text: "Create customer profiles, identify audience pain points, understand buying behavior, and improve targeting.",
+  },
+  {
+    title: "Campaign Analysis",
+    icon: BarChart3,
+    text: "Review marketing performance, identify improvement opportunities, and provide data-driven recommendations.",
+  },
 ];
 
-const differentiators = [
-  "AI driven",
-  "Data focused",
-  "ROI oriented",
-  "Fast execution",
-  "Modern strategy",
-  "Transparent reporting",
-  "Continuous optimization",
-  "Human-first messaging",
+const skills = [
+  "AI Marketing",
+  "Digital Marketing Strategy",
+  "Meta Advertising",
+  "Social Media Marketing",
+  "Content Marketing",
+  "Copywriting",
+  "Customer Research",
+  "Lead Generation",
+  "Marketing Automation",
+  "Campaign Optimization",
+  "Analytics and Reporting",
+  "Prompt Engineering",
+  "Brand Positioning",
+  "Conversion Strategy",
+];
+
+const tools = [
+  "ChatGPT",
+  "Meta Ads Manager",
+  "Google Analytics",
+  "Canva",
+  "Notion",
+  "WordPress",
+  "Google Search Console",
+  "Email Marketing Tools",
 ];
 
 const projects = [
   {
-    name: "AI Lead Engine",
-    category: "Lead Generation",
-    tech: "AI workflows, Meta Ads, CRM",
-    result: "+180% qualified inquiries",
-    text: "A future-ready acquisition system for a local service brand, including offer strategy, landing copy, and automated follow-up.",
+    title: "AI-Powered Social Media Strategy",
+    category: "Concept Project",
+    problem: "A growing business needs a consistent content system that speaks to the right audience without wasting team time.",
+    strategy: "Created an AI-assisted content strategy for audience research, content pillars, weekly planning, and campaign messaging.",
+    tools: "ChatGPT, Canva, Notion",
+    result: "Expected result: clearer posting rhythm, better audience targeting, and easier content production.",
+    icon: WandSparkles,
   },
   {
-    name: "Meta Ads Growth Sprint",
-    category: "Performance Marketing",
-    tech: "Facebook Ads, Instagram Ads, Analytics",
-    result: "3.6x campaign ROAS",
-    text: "A structured paid social testing sprint with creative angles, audience refinement, and weekly budget optimization.",
+    title: "Meta Ads Campaign Plan",
+    category: "Concept Project",
+    problem: "A small business wants a structured advertising plan focused on lead generation and customer acquisition.",
+    strategy: "Developed campaign objectives, audience groups, creative angles, budget structure, and testing recommendations.",
+    tools: "Meta Ads Manager, Google Analytics",
+    result: "Expected result: a cleaner campaign launch plan with measurable learning goals.",
+    icon: PieChart,
   },
   {
-    name: "AI Content Workflow",
-    category: "Automation",
-    tech: "ChatGPT, Notion, Canva",
-    result: "12 hours saved weekly",
-    text: "A repeatable content production system for planning, writing, editing, designing, and publishing with less manual work.",
+    title: "Customer Avatar Research",
+    category: "Concept Project",
+    problem: "A business needs to understand customer goals, pain points, buying behavior, and preferred platforms before launching campaigns.",
+    strategy: "Prepared an ideal customer profile with audience language, decision triggers, objections, and channel recommendations.",
+    tools: "ChatGPT, Google Search, Notion",
+    result: "Expected result: sharper messaging and more relevant campaign targeting.",
+    icon: ClipboardCheck,
   },
 ];
 
-const projectFilters = ["All", "Lead Generation", "Performance Marketing", "Automation"];
-
-const blogPosts = [
-  { title: "Where AI actually helps a small marketing team", date: "June 18, 2026", tag: "AI Strategy", text: "A practical guide to choosing AI workflows that save time and improve decisions." },
-  { title: "The simple Meta Ads signal most teams miss", date: "May 29, 2026", tag: "Paid Growth", text: "How to turn campaign data into better creative tests, audiences, and offers." },
-  { title: "Build a lead follow-up system that feels human", date: "May 08, 2026", tag: "Automation", text: "A clear framework for responding faster without losing trust or personality." },
+const process = [
+  ["Discovery Call", "Understand the business, goals, current marketing, customers, and practical constraints."],
+  ["Business and Audience Research", "Study the market, customer behavior, offers, channels, and opportunities for AI support."],
+  ["Strategy Development", "Create a focused plan for campaigns, content, automation, measurement, and next actions."],
+  ["Campaign Implementation", "Set up the agreed marketing assets, workflows, ads, content systems, and reporting structure."],
+  ["Analysis and Optimization", "Review performance, identify improvements, and keep refining based on real signals."],
 ];
 
-const skills = [
-  ["AI Marketing", 95],
-  ["Meta Ads", 92],
-  ["Facebook Ads", 91],
-  ["Instagram Ads", 90],
-  ["Google Analytics", 84],
-  ["SEO", 82],
-  ["Copywriting", 88],
-  ["Marketing Automation", 91],
-  ["ChatGPT", 96],
-  ["Claude AI", 88],
-  ["Gemini AI", 84],
-  ["Perplexity", 86],
-  ["Canva", 89],
-  ["Notion", 85],
-  ["Next.js Knowledge", 72],
+const reasons = [
+  "Personalized marketing strategies",
+  "AI-supported research and content",
+  "Clear and honest communication",
+  "Business-focused recommendations",
+  "Simple explanations",
+  "Continuous learning and improvement",
+  "Practical solutions for small and growing businesses",
 ];
 
-const process = ["Discovery", "Strategy", "Implementation", "Optimization", "Growth"];
-
-const testimonials = [
-  { name: "Aarav Shrestha", company: "Himal Growth Lab", review: "Bhim helped us turn scattered marketing activity into a clear AI-powered system. The quality of leads improved within the first month." },
-  { name: "Maya Gurung", company: "KTM Retail Co.", review: "The Meta Ads strategy was sharp, practical, and easy to understand. We finally had reporting that made business sense." },
-  { name: "Nisha Rai", company: "Local Services Nepal", review: "Our follow-up process became faster and more professional. Bhim combines strategy with hands-on execution beautifully." },
+const serviceOptions = [
+  "AI Marketing Strategy",
+  "Meta Ads Management",
+  "Social Media Marketing",
+  "AI Content Creation",
+  "Marketing Automation",
+  "Marketing Consultation",
+  "Other",
 ];
 
-const faqs = [
-  ["What services do you offer?", "AI marketing consultation, automation, Meta Ads, lead generation, SEO, performance marketing, and digital strategy."],
-  ["How can AI improve marketing?", "AI can speed up research, content planning, campaign testing, customer follow-up, reporting, and workflow automation while keeping your message human."],
-  ["How do we work together?", "We start with discovery, define the highest-value growth opportunity, build the strategy, implement, measure, and keep optimizing."],
-  ["How long does it take?", "Consulting can begin with a single session. Campaigns and automation projects usually need 2 to 6 weeks for a useful first version."],
-];
+function SectionHeading({
+  eyebrow,
+  title,
+  text,
+}: {
+  eyebrow: string;
+  title: string;
+  text?: string;
+}) {
+  return (
+    <div className="section-heading">
+      <span>{eyebrow}</span>
+      <h2>{title}</h2>
+      {text ? <p>{text}</p> : null}
+    </div>
+  );
+}
 
-const socialLinks = [
-  { label: "LinkedIn", icon: Briefcase, href: "#" },
-  { label: "Facebook", icon: Users, href: "#" },
-  { label: "Instagram", icon: Camera, href: "#" },
-  { label: "GitHub", icon: Code, href: "#" },
-  { label: "X", icon: MessageCircle, href: "#" },
-];
+function ContactForm() {
+  const [state, setState] = useState<FormState>("idle");
+  const [message, setMessage] = useState("");
 
-function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const reduceMotion = useReducedMotion();
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setState("loading");
+    setMessage("");
+
+    const form = event.currentTarget;
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    const data = (await response.json()) as { message?: string };
+
+    if (!response.ok) {
+      setState("error");
+      setMessage(data.message || "Please check the form and try again.");
+      return;
+    }
+
+    setState("success");
+    setMessage(data.message || "Thank you. Your message has been received.");
+    form.reset();
+  }
 
   return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={fadeUp}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
+    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+      <input className="honeypot" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <label>
+        Full name
+        <input name="name" type="text" autoComplete="name" required placeholder="Your full name" />
+      </label>
+      <label>
+        Email address
+        <input name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
+      </label>
+      <label>
+        Phone number
+        <input name="phone" type="tel" autoComplete="tel" placeholder="9813815784" />
+      </label>
+      <label>
+        Company name
+        <input name="company" type="text" autoComplete="organization" placeholder="Company or project" />
+      </label>
+      <label>
+        Service needed
+        <select name="service" required defaultValue="">
+          <option value="" disabled>
+            Select a service
+          </option>
+          {serviceOptions.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Estimated budget
+        <input name="budget" type="text" placeholder="Example: NPR 50,000" />
+      </label>
+      <label className="full">
+        Message
+        <textarea name="message" rows={5} required placeholder="Tell me about your business goals and what you want to improve." />
+      </label>
+      {message ? (
+        <p className={`form-message ${state === "error" ? "error" : "success"}`} role="status">
+          {state === "success" ? <CheckCircle2 size={18} /> : <ShieldCheck size={18} />}
+          {message}
+        </p>
+      ) : null}
+      <button className="button primary full" type="submit" disabled={state === "loading"}>
+        {state === "loading" ? "Sending..." : "Submit Inquiry"} <Send size={17} />
+      </button>
+    </form>
   );
 }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [activeFaq, setActiveFaq] = useState(0);
-  const [activeFilter, setActiveFilter] = useState("All");
-  const [lightMode, setLightMode] = useState(false);
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<ContactForm>();
-
-  function onSubmit(data: ContactForm) {
-    const subject = encodeURIComponent(`Consultation inquiry from ${data.name}`);
-    const body = encodeURIComponent(
-      `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || "Not provided"}\nCompany: ${data.company || "Not provided"}\n\nMessage:\n${data.message}`,
-    );
-    window.open(`mailto:mail.@digitalbhim.com?subject=${subject}&body=${body}`, "_self");
-    setSent(true);
-    reset();
-  }
+  const year = new Date().getFullYear();
 
   return (
-    <main id="top" className={lightMode ? "light-mode" : ""}>
+    <main id="top">
       <header className="site-header">
         <nav className="shell nav" aria-label="Primary navigation">
-          <a className="brand" href="#top" aria-label="Digital Bhim home">
-            <span className="brand-mark">DB</span>
-            <span>Digital Bhim</span>
+          <a className="brand" href="#top" aria-label="Bhim Tamang home">
+            <span className="brand-mark">BT</span>
+            <span>Bhim Tamang</span>
           </a>
-          <button className="icon-button menu-toggle" type="button" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-          <button className="theme-toggle" type="button" aria-label="Toggle color theme" onClick={() => setLightMode(!lightMode)}>
-            {lightMode ? <Moon size={16} /> : <Sun size={16} />}
+          <button
+            className="menu-button"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-            {navItems.map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
-                {item}
+            {navItems.map(([label, id]) => (
+              <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+                {label}
               </a>
             ))}
             <a className="nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>
-              Book Consultation <ArrowUpRight size={15} />
+              Book a Consultation <CalendarCheck size={16} />
             </a>
           </div>
         </nav>
       </header>
 
-      <section className="hero shell">
+      <section className="hero shell" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <motion.div className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="status-dot" /> AI Marketing Expert and Consultant
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.05 }}>
-            Helping businesses grow faster using AI-powered marketing strategies.
-          </motion.h1>
-          <motion.p className="hero-lede" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.15 }}>
-            Hi, I am Bhim Tamang. I help founders and teams in Nepal and beyond combine AI tools, Meta Ads, automation, analytics, and practical strategy into growth systems that can be measured and improved.
-          </motion.p>
-          <motion.div className="hero-actions" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.25 }}>
-            <a className="button primary" href="#contact">Hire Me <ArrowRight size={17} /></a>
-            <a className="button secondary" href="#contact">Book Consultation <CalendarCheck size={17} /></a>
-            <a className="button ghost" href="/Bhim-Tamang-CV.pdf">Download CV <Download size={17} /></a>
-          </motion.div>
-          <div className="metric-strip" aria-label="Professional highlights">
-            <span><strong>AI</strong> strategy</span>
-            <span><strong>Meta</strong> ads</span>
-            <span><strong>Lead</strong> systems</span>
+          <span className="availability">
+            <span /> Available for Marketing Projects and Consultation
+          </span>
+          <h1 id="hero-title">Helping Businesses Grow Smarter with AI-Powered Marketing</h1>
+          <p>
+            I am Bhim Tamang, an AI Marketing Expert and Consultant. I help businesses use artificial intelligence, digital
+            marketing strategies, automation, and data-driven campaigns to attract customers and achieve sustainable growth.
+          </p>
+          <div className="hero-actions">
+            <a className="button primary" href="#services">
+              View My Services <ArrowRight size={18} />
+            </a>
+            <a className="button secondary" href="#contact">
+              Contact Me <Mail size={18} />
+            </a>
           </div>
         </div>
 
-        <motion.div className="hero-visual" aria-label="AI marketing dashboard illustration" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
-          <div className="aurora aurora-one" />
-          <div className="aurora aurora-two" />
-          <div className="particle p1" />
-          <div className="particle p2" />
-          <div className="particle p3" />
+        <div className="hero-visual" aria-label="AI marketing analytics visual">
+          <div className="network-grid" />
           <div className="ai-core">
-            <span className="core-ring" />
-            <BrainCircuit size={54} />
+            <BrainCircuit size={58} />
           </div>
-          <div className="glass-card hero-card top-card">
-            <span>Pipeline signal</span>
-            <strong>94%</strong>
-            <div className="mini-chart"><i /><i /><i /><i /><i /></div>
+          <div className="dash-card card-a">
+            <span>Audience Signal</span>
+            <strong>Research ready</strong>
+            <i />
           </div>
-          <div className="glass-card hero-card bottom-card">
-            <span>AI workflow</span>
-            <strong>Lead reply ready</strong>
-            <small>Strategy &gt; Ads &gt; Follow-up &gt; Growth</small>
+          <div className="dash-card card-b">
+            <span>Campaign Flow</span>
+            <strong>Strategy - Ads - Automation</strong>
           </div>
-        </motion.div>
-      </section>
-
-      <section className="trust-band" aria-label="Marketing capabilities">
-        <div className="shell trust-row">
-          <span>AI Consultation</span>
-          <span>Marketing Automation</span>
-          <span>Lead Generation</span>
-          <span>Meta Ads</span>
-          <span>Business Growth</span>
+          <div className="dash-card card-c">
+            <span>Growth Focus</span>
+            <div className="bars">
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="about" className="section shell about-grid">
-        <Reveal className="section-kicker">
-          <span>01 / About Me</span>
-          <h2>AI marketing with a practical business brain.</h2>
-        </Reveal>
-        <Reveal className="about-panel glass-card">
-          <div className="profile-card">
-            <div className="profile-orbit"><Sparkles size={30} /></div>
-            <h3>Bhim Tamang</h3>
-            <p>AI Marketing Expert and AI Marketing Consultant based in Kispang-2, Nepal.</p>
-          </div>
+      <section id="about" className="section shell">
+        <SectionHeading eyebrow="About Me" title="Practical AI marketing for small and growing businesses." />
+        <div className="about-grid">
           <div className="about-copy">
             <p>
-              I help businesses use AI in the places where it actually changes outcomes: sharper strategy, faster execution, better follow-up, cleaner reporting, and campaigns that improve with every signal.
+              I am Bhim Tamang, an AI Marketing Expert and Consultant based in Kispang-2. I help businesses improve their
+              digital presence by combining modern marketing strategies with artificial intelligence.
             </p>
             <p>
-              My work brings together AI tools, digital strategy, lead generation, Meta Ads, marketing automation, analytics, and business consultation so your marketing feels organized, modern, and built for growth.
+              My focus is on creating practical, data-driven, and results-oriented marketing solutions. I support businesses
+              with AI-powered content, advertising strategies, customer targeting, automation, social media marketing, and
+              digital growth planning.
             </p>
+            <p>My goal is to make advanced marketing tools simple, accessible, and useful for every business.</p>
           </div>
-        </Reveal>
-      </section>
-
-      <section id="expertise" className="section shell">
-        <Reveal className="section-head">
-          <span>02 / My Expertise</span>
-          <h2>Focused skills for AI-powered growth.</h2>
-          <p>Each area is designed to help visitors trust the strategy, understand the value, and take the next step.</p>
-        </Reveal>
-        <div className="card-grid expertise-grid">
-          {expertise.map((item) => (
-            <Reveal className="feature-card" key={item.title}>
-              <item.icon size={25} />
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </Reveal>
-          ))}
+          <div className="highlight-grid">
+            {highlights.map(([title, Icon]) => (
+              <article className="highlight-card" key={title as string}>
+                <Icon size={24} />
+                <h3>{title as string}</h3>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section id="services" className="section shell">
-        <Reveal className="section-head">
-          <span>03 / Services</span>
-          <h2>Premium marketing support without the noise.</h2>
-          <p>Strategy, systems, and execution for teams that want clearer marketing and faster learning.</p>
-        </Reveal>
-        <div className="card-grid service-grid">
-          {services.map((item) => (
-            <Reveal className="service-card glass-card" key={item.title}>
-              <div>
-                <item.icon size={26} />
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-              <a href="#contact">Discuss this service <ArrowUpRight size={16} /></a>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell why-grid">
-        <Reveal className="section-kicker">
-          <span>04 / Why Choose Me</span>
-          <h2>Built for clarity, speed, and measurable progress.</h2>
-        </Reveal>
-        <div className="why-list">
-          {differentiators.map((item) => (
-            <Reveal className="why-item" key={item}>
-              <CheckCircle2 size={19} />
-              <span>{item}</span>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section id="portfolio" className="section portfolio-section">
+      <section id="services" className="section services-band">
         <div className="shell">
-          <Reveal className="section-head">
-            <span>05 / Portfolio</span>
-            <h2>Project placeholders ready for real results.</h2>
-            <p>These cards are prepared so future case studies can be swapped in cleanly as client work is published.</p>
-          </Reveal>
-          <div className="filter-row" role="group" aria-label="Filter portfolio projects">
-              {projectFilters.map((filter) => <button type="button" className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)} key={filter}>{filter}</button>)}
-          </div>
-          <div className="portfolio-grid">
-            {projects.filter((project) => activeFilter === "All" || project.category === activeFilter).map((project, index) => (
-              <Reveal className="project-card" key={project.name}>
-                <div className={`project-image project-${index + 1}`} role="img" aria-label={`${project.name} project visual`}>
-                  <BarChart3 size={38} />
-                  <span>{project.category}</span>
-                </div>
-                <div className="project-body">
-                  <span>{project.category}</span>
-                  <h3>{project.name}</h3>
-                  <p>{project.text}</p>
-                  <dl>
-                    <div><dt>Technology</dt><dd>{project.tech}</dd></div>
-                    <div><dt>Result</dt><dd>{project.result}</dd></div>
-                  </dl>
-                  <a href="#contact">View Project <ArrowUpRight size={16} /></a>
-                </div>
-              </Reveal>
+          <SectionHeading
+            eyebrow="Services"
+            title="Focused marketing support for clearer growth."
+            text="Choose a focused service or start with a consultation to identify the highest-value next step."
+          />
+          <div className="service-grid">
+            {services.map((service) => (
+              <article className="service-card" key={service.title}>
+                <service.icon size={28} />
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <a href="#contact">
+                  Learn More <ArrowUpRight size={16} />
+                </a>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       <section id="skills" className="section shell">
-        <Reveal className="section-head">
-          <span>06 / Skills</span>
-          <h2>A modern toolkit for growth work.</h2>
-          <p>AI platforms, advertising channels, creative tools, analytics, and implementation knowledge working together.</p>
-        </Reveal>
-        <div className="skill-grid">
-          {skills.map(([name, level]) => (
-            <Reveal className="skill-row" key={name}>
-              <div><span>{name}</span><strong>{level}%</strong></div>
-              <div className="skill-track"><motion.i initial={{ width: 0 }} whileInView={{ width: `${level}%` }} viewport={{ once: true }} transition={{ duration: 1, ease: "easeOut" }} /></div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell process-section">
-        <Reveal className="section-kicker">
-          <span>07 / Process</span>
-          <h2>A clean path from discovery to growth.</h2>
-        </Reveal>
-        <div className="process-track">
-          {process.map((step, index) => (
-            <Reveal className="process-step" key={step}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step}</h3>
-              <p>{index === 0 ? "Understand goals, audience, offer, and constraints." : index === 1 ? "Design the sharpest strategy and channel plan." : index === 2 ? "Launch campaigns, automations, pages, and reporting." : index === 3 ? "Read the data and improve the system." : "Scale what works and compound the gains."}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell testimonials-section">
-        <Reveal className="section-head">
-          <span>08 / Testimonials</span>
-          <h2>What clients will feel working with Bhim.</h2>
-          <p>Sample testimonials are included as polished placeholders until real client quotes are ready.</p>
-        </Reveal>
-        <div className="testimonial-grid">
-          {testimonials.map((item) => (
-            <Reveal className="testimonial-card glass-card" key={item.name}>
-              <div className="stars" aria-label="5 star rating">{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={16} fill="currentColor" />)}</div>
-              <p>{item.review}</p>
-              <div className="person">
-                <span>{item.name.split(" ").map((part) => part[0]).join("")}</span>
-                <div><strong>{item.name}</strong><small>{item.company}</small></div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="section shell faq-section">
-        <Reveal className="section-kicker">
-          <span>09 / FAQ</span>
-          <h2>Questions before we start.</h2>
-        </Reveal>
-        <div className="faq-list">
-          {faqs.map(([question, answer], index) => (
-            <Reveal className="faq-item" key={question}>
-              <button type="button" onClick={() => setActiveFaq(activeFaq === index ? -1 : index)} aria-expanded={activeFaq === index}>
-                <span>{question}</span>
-                <ChevronDown size={18} />
-              </button>
-              {activeFaq === index && <p>{answer}</p>}
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section id="blog" className="section shell blog-section">
-        <Reveal className="section-head">
-          <span>10 / Blog</span>
-          <h2>Notes on AI, marketing, and momentum.</h2>
-          <p>Short, useful ideas for founders and teams building a more intelligent growth engine.</p>
-        </Reveal>
-        <div className="blog-grid">
-          {blogPosts.map((post) => <Reveal className="blog-card glass-card" key={post.title}>
-            <span>{post.tag}</span><small>{post.date}</small><h3>{post.title}</h3><p>{post.text}</p><a href="#contact">Read article <ArrowUpRight size={16} /></a>
-          </Reveal>)}
-        </div>
-      </section>
-
-      <section id="contact" className="section contact-section">
-        <div className="shell contact-grid">
-          <Reveal className="contact-copy">
-            <span>10 / Contact</span>
-            <h2>Ready to build a smarter growth system?</h2>
-            <p>Send a message for consultation, AI marketing strategy, automation, lead generation, Meta Ads, SEO, or performance marketing support.</p>
-            <div className="contact-list">
-              <a href="mailto:mail.@digitalbhim.com"><Mail size={18} /> mail.@digitalbhim.com</a>
-              <a href="tel:9813815784"><Phone size={18} /> 9813815784</a>
-              <span><MapPin size={18} /> Kispang-2, Nepal</span>
-            </div>
-            <div className="socials" aria-label="Social links">
-              {socialLinks.map((item) => (
-                <a href={item.href} aria-label={item.label} key={item.label}><item.icon size={18} /></a>
+        <SectionHeading
+          eyebrow="Skills and Tools"
+          title="A practical toolkit for strategy, content, ads, and automation."
+          text="No inflated percentages. Just the core capabilities and platforms that support modern marketing work."
+        />
+        <div className="skills-layout">
+          <div className="badge-grid">
+            {skills.map((skill) => (
+              <span className="skill-badge" key={skill}>
+                <Sparkles size={15} /> {skill}
+              </span>
+            ))}
+          </div>
+          <div className="tools-panel">
+            <h3>Tools Area</h3>
+            <div>
+              {tools.map((tool) => (
+                <span key={tool}>{tool}</span>
               ))}
             </div>
-          </Reveal>
-          <Reveal>
-            <form className="contact-form glass-card" onSubmit={handleSubmit(onSubmit)}>
-              {sent && <p className="form-success"><CheckCircle2 size={18} /> Your email app is ready with the message.</p>}
-              <label>Name<input {...register("name", { required: true })} placeholder="Your name" aria-invalid={Boolean(errors.name)} /></label>
-              <label>Email<input type="email" {...register("email", { required: true })} placeholder="you@company.com" aria-invalid={Boolean(errors.email)} /></label>
-              <label>Phone<input {...register("phone")} placeholder="+977 ..." /></label>
-              <label>Company<input {...register("company")} placeholder="Company or project name" /></label>
-              <label className="full">Message<textarea {...register("message", { required: true })} rows={5} placeholder="Tell me what you want to improve..." aria-invalid={Boolean(errors.message)} /></label>
-              <button className="button primary full" type="submit">Send Message <Send size={17} /></button>
-            </form>
-          </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="section shell">
+        <SectionHeading
+          eyebrow="Featured Projects"
+          title="Concept project cards ready for real case studies."
+          text="These are sample projects only. Real client names, testimonials, and performance results can be added when available."
+        />
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <article className="project-card" key={project.title}>
+              <div className={`project-visual project-${index + 1}`}>
+                <project.icon size={42} />
+                <span>{project.category}</span>
+              </div>
+              <div className="project-body">
+                <span>{project.category}</span>
+                <h3>{project.title}</h3>
+                <p><strong>Problem:</strong> {project.problem}</p>
+                <p><strong>Strategy:</strong> {project.strategy}</p>
+                <p><strong>Tools:</strong> {project.tools}</p>
+                <p><strong>Result:</strong> {project.result}</p>
+                <a href="#contact">
+                  View Case Study <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="process" className="section process-band">
+        <div className="shell">
+          <SectionHeading eyebrow="Work Process" title="A simple path from first call to measurable improvement." />
+          <div className="process-grid">
+            {process.map(([title, text], index) => (
+              <article className="process-step" key={title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section shell why-section">
+        <SectionHeading eyebrow="Why Work With Me" title="Clear advice, practical systems, and marketing that stays grounded in business goals." />
+        <div className="reason-grid">
+          {reasons.map((reason) => (
+            <div className="reason-item" key={reason}>
+              <CheckCircle2 size={19} />
+              <span>{reason}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section shell">
+        <SectionHeading
+          eyebrow="Testimonials"
+          title="Client feedback placeholders."
+          text="No fake testimonials are shown. These cards are ready for real quotes when they are available."
+        />
+        <div className="testimonial-grid">
+          {[1, 2, 3].map((item) => (
+            <article className="testimonial-card" key={item}>
+              <BriefcaseBusiness size={24} />
+              <h3>Client testimonials will be added here.</h3>
+              <p>Placeholder card for a future client quote, name, role, and project context.</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section shell cta-section">
+        <div>
+          <span>Consultation</span>
+          <h2>Ready to Grow Your Business with Smarter Marketing?</h2>
+          <p>Let us discuss your business goals and explore how AI-powered marketing can help you reach the right customers.</p>
+        </div>
+        <div className="cta-actions">
+          <a className="button primary" href="#contact">
+            Book a Consultation <CalendarCheck size={18} />
+          </a>
+          <a className="button secondary" href="mailto:mail.@digitalbhim.com">
+            Send an Email <Mail size={18} />
+          </a>
+        </div>
+      </section>
+
+      <section id="contact" className="section contact-band">
+        <div className="shell contact-grid">
+          <div className="contact-copy">
+            <SectionHeading eyebrow="Contact" title="Tell Bhim what you want your marketing to achieve." />
+            <div className="contact-list">
+              <span><strong>Name:</strong> Bhim Tamang</span>
+              <a href="mailto:mail.@digitalbhim.com"><Mail size={18} /> mail.@digitalbhim.com</a>
+              <a href="tel:9813815784"><Phone size={18} /> 9813815784</a>
+              <span><MapPin size={18} /> Kispang-2</span>
+            </div>
+          </div>
+          <ContactForm />
         </div>
       </section>
 
       <footer className="footer">
         <div className="shell footer-grid">
           <div>
-            <a className="brand" href="#top"><span className="brand-mark">DB</span><span>Digital Bhim</span></a>
-            <p>AI marketing expertise for businesses ready to grow with sharper strategy and smarter systems.</p>
+            <a className="brand" href="#top">
+              <span className="brand-mark">BT</span>
+              <span>Bhim Tamang</span>
+            </a>
+            <p>AI Marketing Expert and Consultant helping businesses grow with smarter strategy, content, automation, and advertising.</p>
           </div>
           <div>
-            <h3>Navigation</h3>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <div>
-            <h3>Services</h3>
-            <a href="#services">AI Consultation</a>
-            <a href="#services">Meta Ads</a>
-            <a href="#services">Lead Generation</a>
-            <a href="#services">SEO Optimization</a>
+            <h3>Quick Links</h3>
+            {navItems.slice(1).map(([label, id]) => (
+              <a key={id} href={`#${id}`}>{label}</a>
+            ))}
           </div>
           <div>
             <h3>Contact</h3>
             <a href="mailto:mail.@digitalbhim.com">mail.@digitalbhim.com</a>
             <a href="tel:9813815784">9813815784</a>
-            <a href="#top" className="back-top">Back To Top <ArrowUpRight size={15} /></a>
+            <span>Kispang-2</span>
+          </div>
+          <div>
+            <h3>Social</h3>
+            <div className="social-row" aria-label="Social media placeholders">
+              <a href="#" aria-label="LinkedIn placeholder">in</a>
+              <a href="#" aria-label="Facebook placeholder">f</a>
+              <a href="#" aria-label="Instagram placeholder">ig</a>
+            </div>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms and Conditions</a>
           </div>
         </div>
         <div className="shell footer-bottom">
-          <span>Copyright 2026 Bhim Tamang. All rights reserved.</span>
+          <span>&copy; {year} Bhim Tamang. All rights reserved.</span>
           <span>AI Marketing Expert and Consultant</span>
         </div>
       </footer>
