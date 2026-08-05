@@ -1,19 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-
-type ContactPayload = {
-  name?: string;
-  email?: string;
-  phone?: string;
-  company?: string;
-  service?: string;
-  budget?: string;
-  message?: string;
-  website?: string;
-};
+import { siteConfig } from "@/data/site";
+import { contactSchema } from "@/lib/contact-schema";
 
 const submissions = new Map<string, number>();
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const requiredFields: Array<keyof ContactPayload> = ["name", "email", "service", "message"];
 
 function sanitize(value: unknown) {
   return String(value ?? "")
@@ -28,15 +17,21 @@ function clientKey(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  let body: ContactPayload;
+  let body: unknown;
 
   try {
-    body = (await request.json()) as ContactPayload;
+    body = await request.json();
   } catch {
     return NextResponse.json({ message: "Invalid request. Please submit the form again." }, { status: 400 });
   }
 
-  if (sanitize(body.website)) {
+  const parsed = contactSchema.safeParse(body);
+
+  if (!parsed.success) {
+    return NextResponse.json({ message: parsed.error.issues[0]?.message || "Please complete the form correctly." }, { status: 400 });
+  }
+
+  if (sanitize(parsed.data.website)) {
     return NextResponse.json({ message: "Thank you. Your message has been received." });
   }
 
@@ -49,29 +44,19 @@ export async function POST(request: NextRequest) {
   }
 
   const data = {
-    name: sanitize(body.name),
-    email: sanitize(body.email).toLowerCase(),
-    phone: sanitize(body.phone),
-    company: sanitize(body.company),
-    service: sanitize(body.service),
-    budget: sanitize(body.budget),
-    message: sanitize(body.message),
+    name: sanitize(parsed.data.fullName),
+    email: sanitize(parsed.data.email).toLowerCase(),
+    phone: sanitize(parsed.data.phone),
+    company: sanitize(parsed.data.company),
+    service: sanitize(parsed.data.service),
+    budget: sanitize(parsed.data.budget),
+    message: sanitize(parsed.data.message),
   };
-
-  const missingField = requiredFields.find((field) => !data[field]);
-
-  if (missingField) {
-    return NextResponse.json({ message: "Please complete all required fields." }, { status: 400 });
-  }
-
-  if (!emailPattern.test(data.email)) {
-    return NextResponse.json({ message: "Please enter a valid email address." }, { status: 400 });
-  }
 
   submissions.set(key, now);
 
   const resendApiKey = process.env.RESEND_API_KEY;
-  const contactToEmail = process.env.CONTACT_TO_EMAIL || "mail.@digitalbhim.com";
+  const contactToEmail = process.env.CONTACT_TO_EMAIL || siteConfig.email;
   const contactFromEmail = process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
 
   if (resendApiKey) {
@@ -101,7 +86,7 @@ export async function POST(request: NextRequest) {
 
     if (!emailResponse.ok) {
       return NextResponse.json(
-        { message: "The message could not be sent right now. Please email mail.@digitalbhim.com directly." },
+        { message: `The message could not be sent right now. Please email ${siteConfig.email} directly.` },
         { status: 502 },
       );
     }

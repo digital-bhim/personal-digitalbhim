@@ -1,85 +1,63 @@
-# Bhim Tamang Portfolio
+# Bhim Tamang Portfolio Website
 
-Complete dark-theme portfolio website for Bhim Tamang, an AI Marketing Expert and Consultant.
+A premium dark-theme personal portfolio website for Bhim Tamang, an AI Marketing Expert and Consultant.
 
 ## Features
 
 - Next.js App Router with TypeScript
-- Responsive premium dark UI
-- Accessible sticky navigation and mobile menu
-- Hero, about, services, skills, tools, projects, process, testimonials, CTA, contact, and footer sections
-- Contact form with validation, honeypot spam protection, rate limiting, and optional Resend email delivery
-- SEO metadata, Open Graph data, Twitter card data, canonical URL, sitemap, robots file, favicon placeholder, and schema.org structured data
-- Honest placeholder projects and testimonial cards without fake clients or fake results
+- Responsive portfolio pages for Home, About, Services, Projects, Project Details, Contact, Privacy Policy, Terms, and 404
+- Editable content in `data/site.ts`
+- Contact form with React Hook Form, Zod validation, server-side validation, loading state, spam honeypot, consent checkbox, and error/success messages
+- SEO metadata, Open Graph image, Twitter/X card metadata, sitemap, robots file, canonical URL, and structured data
+- Accessible labels, keyboard focus states, semantic layout, reduced-motion support, and responsive typography
+- Vercel-ready environment variable structure and Sites-compatible build output
 
-## Installation
+## Local Development
 
 ```bash
 npm install
-```
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` and update values as needed.
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://digitalbhim.com
-RESEND_API_KEY=
-CONTACT_TO_EMAIL=mail.@digitalbhim.com
-CONTACT_FROM_EMAIL=Portfolio Contact <onboarding@resend.dev>
-```
-
-The contact form works without `RESEND_API_KEY` during local testing. Add a Resend API key when you want the API route to send email notifications.
-
-## Run Locally
-
-```bash
 npm run dev
 ```
 
-Open the local URL printed in the terminal.
+Open the local URL printed by the dev server.
 
-## Build
+## Production Build
 
 ```bash
 npm run build
 ```
 
-## Lint
+## Contact Form Environment
+
+The form works without exposing private credentials in frontend code. By default it validates and accepts messages, and it can send email through Resend when these server-side variables are configured:
 
 ```bash
-npm run lint
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=mail@digitalbhim.com
+CONTACT_FROM_EMAIL="Portfolio Contact <onboarding@resend.dev>"
+NEXT_PUBLIC_SITE_URL=https://digitalbhim.com
 ```
 
-## Test the Contact Form
+Use your verified sending domain before sending production email.
 
-1. Start the development server.
-2. Open the website locally.
-3. Complete all required form fields.
-4. Submit the form.
-5. With `RESEND_API_KEY` empty, the API confirms the message was received.
-6. With `RESEND_API_KEY` configured, check the inbox set in `CONTACT_TO_EMAIL`.
+## Editing Content
 
-## Connect Resend
+Most portfolio content is stored in:
 
-1. Create a Resend account.
-2. Verify the sending domain or use the Resend test sender while developing.
-3. Add the API key to `RESEND_API_KEY`.
-4. Set `CONTACT_TO_EMAIL` to Bhim's receiving email.
-5. Set `CONTACT_FROM_EMAIL` to a verified sender address.
-6. Redeploy the website.
+- `data/site.ts`
 
-## Deploy to Vercel
+Update this file to edit personal information, navigation links, services, skills, projects, process steps, reasons to work together, testimonials, and form service options.
 
-1. Push the project to a Git repository.
-2. Import the repository in Vercel.
-3. Add the environment variables from `.env.example`.
-4. Use the default Next.js build settings.
-5. Deploy.
+## Placeholder Policy
 
-## Contact Details
+The website intentionally avoids fake claims. Sample projects and testimonials are clearly labeled as placeholders. Replace them with verified client-approved information before publishing them as real achievements.
 
-- Name: Bhim Tamang
-- Email: mail.@digitalbhim.com
-- Phone: 9813815784
-- Location: Kispang-2
+## Deployment
+
+The app can be deployed to Vercel or through the configured Sites project. For Vercel, connect the repository, set environment variables, and use:
+
+```bash
+npm run build
+```
+
+The generated production output is handled by the hosting platform.

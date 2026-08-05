@@ -1,14 +1,22 @@
 import type { MetadataRoute } from "next";
+import { projects, siteConfig } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digitalbhim.com";
+  const staticRoutes = ["", "/about", "/services", "/projects", "/contact", "/privacy-policy", "/terms-and-conditions"];
 
-  return [
-    {
-      url: `${siteUrl}/`,
+  return staticRoutes
+    .map((route) => ({
+      url: `${siteConfig.url}${route || "/"}`,
       lastModified: new Date("2026-07-29"),
       changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+      priority: route ? 0.8 : 1,
+    }))
+    .concat(
+      projects.map((project) => ({
+        url: `${siteConfig.url}/projects/${project.slug}`,
+        lastModified: new Date("2026-07-29"),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      })),
+    );
 }

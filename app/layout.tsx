@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { siteConfig } from "@/data/site";
 import "./globals.css";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digitalbhim.com";
 
 const professionalServiceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Bhim Tamang AI Marketing Consultation",
-  url: siteUrl,
-  image: `${siteUrl}/og.png`,
+  name: `${siteConfig.name} AI Marketing Consultation`,
+  url: siteConfig.url,
+  image: `${siteConfig.url}/og.png`,
   founder: {
     "@type": "Person",
-    name: "Bhim Tamang",
-    jobTitle: "AI Marketing Expert and Consultant",
-    email: "mail.@digitalbhim.com",
-    telephone: "9813815784",
+    name: siteConfig.name,
+    jobTitle: siteConfig.title,
+    email: siteConfig.email,
+    telephone: siteConfig.phone,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Kispang-2",
+      addressLocality: siteConfig.location,
     },
   },
   areaServed: "Global",
@@ -34,10 +35,9 @@ const professionalServiceSchema = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteConfig.url),
   title: "Bhim Tamang | AI Marketing Expert and Consultant",
-  description:
-    "Bhim Tamang helps businesses grow through AI-powered marketing, Meta advertising, content strategy, automation, and digital marketing consultation.",
+  description: siteConfig.description,
   keywords: [
     "Bhim Tamang",
     "AI Marketing Expert",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: "Bhim Tamang | AI Marketing Expert and Consultant",
     description:
       "AI-powered marketing, Meta advertising, content strategy, automation, and digital marketing consultation for business growth.",
-    url: siteUrl,
+    url: siteConfig.url,
     siteName: "Bhim Tamang",
     type: "website",
     images: [
@@ -68,8 +68,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Bhim Tamang | AI Marketing Expert and Consultant",
-    description:
-      "Bhim Tamang helps businesses grow through AI-powered marketing, Meta advertising, content strategy, automation, and consultation.",
+    description: siteConfig.description,
     images: ["/og.png"],
   },
   icons: {
@@ -81,7 +80,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
-        {children}
+        <Header />
+        <main>{children}</main>
+        <Footer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }}
