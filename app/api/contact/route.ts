@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { siteConfig } from "@/data/site";
 import { contactSchema } from "@/lib/contact-schema";
 
 const submissions = new Map<string, number>();
@@ -53,44 +52,45 @@ export async function POST(request: NextRequest) {
     message: sanitize(parsed.data.message),
   };
 
-  submissions.set(key, now);
+  const contactToEmail = process.env.CONTACT_TO_EMAIL || "digitaltamang51@gmail.com";
 
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const contactToEmail = process.env.CONTACT_TO_EMAIL || siteConfig.email;
-  const contactFromEmail = process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
-
-  if (resendApiKey) {
-    const emailResponse = await fetch("https://api.resend.com/emails", {
+  try {
+    const emailResponse = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(contactToEmail)}`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${resendApiKey}`,
         "Content-Type": "application/json",
+        Accept: "application/json",
       },
       body: JSON.stringify({
-        from: contactFromEmail,
-        to: contactToEmail,
-        reply_to: data.email,
-        subject: `Portfolio inquiry from ${data.name}`,
-        text: [
-          `Name: ${data.name}`,
-          `Email: ${data.email}`,
-          `Phone: ${data.phone || "Not provided"}`,
-          `Company: ${data.company || "Not provided"}`,
-          `Service: ${data.service}`,
-          `Estimated budget: ${data.budget || "Not provided"}`,
-          "",
-          data.message,
-        ].join("\n"),
+        _subject: `Portfolio inquiry from ${data.name}`,
+        _template: "table",
+        _captcha: "false",
+        name: data.name,
+        email: data.email,
+        phone: data.phone || "Not provided",
+        company: data.company || "Not provided",
+        service: data.service,
+        budget: data.budget || "Not provided",
+        message: data.message,
       }),
     });
 
     if (!emailResponse.ok) {
+      const providerError = await emailResponse.text();
+      console.error("FormSubmit rejected the contact email:", providerError);
       return NextResponse.json(
-        { message: `The message could not be sent right now. Please email ${siteConfig.email} directly.` },
+        { message: `The message could not be sent right now. Please email ${contactToEmail} directly.` },
         { status: 502 },
       );
     }
+  } catch (error) {
+    console.error("Contact email delivery failed:", error);
+    return NextResponse.json(
+      { message: `The message could not be sent right now. Please email ${contactToEmail} directly.` },
+      { status: 502 },
+    );
   }
 
+  submissions.set(key, now);
   return NextResponse.json({ message: "Thank you. Your message has been received." });
 }

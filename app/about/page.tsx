@@ -1,4 +1,4 @@
-import { UserRound } from "lucide-react";
+import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig, trustIndicators } from "@/data/site";
 
@@ -9,15 +9,27 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <section className="section shell page-top">
-      <SectionHeading eyebrow="About Me" title="Helping businesses make modern marketing easier to understand and act on." />
+    <section className="section shell page-top about-page">
       <div className="about-grid">
         <div className="profile-card">
-          <UserRound size={86} />
-          <strong>{siteConfig.name}</strong>
-          <span>{siteConfig.title}</span>
+          <div className="profile-portrait-frame">
+            <Image
+              className="profile-portrait"
+              src="/images/bhim-hero-3d.png"
+              alt="Bhim Tamang"
+              width={1257}
+              height={1257}
+              unoptimized
+              priority
+            />
+          </div>
+          <div className="profile-identity">
+            <strong>{siteConfig.name}</strong>
+            <span>{siteConfig.title}</span>
+          </div>
         </div>
         <div className="about-copy">
+          <SectionHeading eyebrow="About Me" title="Helping businesses make modern marketing easier to understand and act on." />
           <p>
             My name is Bhim Tamang, and I am an AI Marketing Expert and Consultant. I help businesses understand and use modern marketing technology
             to improve their online presence, connect with customers, and grow more effectively.

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navItems, siteConfig } from "@/data/site";
 
 export function Header() {
@@ -20,8 +20,8 @@ export function Header() {
     <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
       <nav className="shell nav" aria-label="Primary navigation">
         <Link className="brand" href="/" aria-label={`${siteConfig.name} home`}>
-          <span className="brand-mark">BT</span>
-          <span>{siteConfig.name}</span>
+          <span className="brand-mark"><i />BT</span>
+          <span className="brand-type"><strong>BHIM</strong><small>Growth systems</small></span>
         </Link>
         <button
           className="menu-button"
@@ -39,7 +39,7 @@ export function Header() {
             </Link>
           ))}
           <Link className="nav-cta" href="/contact" onClick={() => setMenuOpen(false)}>
-            Book a Consultation <CalendarCheck size={16} />
+            Let&apos;s talk <ArrowUpRight size={16} />
           </Link>
         </div>
       </nav>

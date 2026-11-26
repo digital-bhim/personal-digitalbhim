@@ -20,7 +20,7 @@ import {
 export const siteConfig = {
   name: "Bhim Tamang",
   title: "AI Marketing Expert and Consultant",
-  email: "mail@digitalbhim.com",
+  email: "digitaltamang51@gmail.com",
   phone: "9813815784",
   location: "Kispang-2, Nepal",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://digitalbhim.com",
@@ -29,13 +29,10 @@ export const siteConfig = {
 };
 
 export const navItems = [
-  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Projects", href: "/projects" },
+  { label: "Work", href: "/#work" },
   { label: "Process", href: "/#process" },
-  { label: "Testimonials", href: "/#testimonials" },
   { label: "Contact", href: "/contact" },
 ];
 

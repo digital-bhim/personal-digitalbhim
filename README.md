@@ -29,16 +29,14 @@ npm run build
 
 ## Contact Form Environment
 
-The form works without exposing private credentials in frontend code. By default it validates and accepts messages, and it can send email through Resend when these server-side variables are configured:
+The form validates submissions and sends them through FormSubmit without exposing the recipient in frontend code:
 
 ```bash
-RESEND_API_KEY=
-CONTACT_TO_EMAIL=mail@digitalbhim.com
-CONTACT_FROM_EMAIL="Portfolio Contact <onboarding@resend.dev>"
+CONTACT_TO_EMAIL=digitaltamang51@gmail.com
 NEXT_PUBLIC_SITE_URL=https://digitalbhim.com
 ```
 
-Use your verified sending domain before sending production email.
+FormSubmit sends an activation email to the recipient after the first submission. Confirm that email once to enable delivery.
 
 ## Editing Content
 

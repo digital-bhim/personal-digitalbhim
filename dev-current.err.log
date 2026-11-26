@@ -1,0 +1,19 @@
+3:43:25 PM [vite] (rsc) warning: client component dependency is inconsistently optimized. It's recommended to add the dependency to 'optimizeDeps.exclude'.
+  Plugin: rsc:use-client
+  File: C:/Users/LOQ/Documents/digital boy/node_modules/lucide-react/dist/esm/Icon.mjs?v=f2e9a830
+3:45:09 PM [vite] Internal server error: fetch failed
+      at Object.processResponse (C:\Users\LOQ\Documents\digital boy\node_modules\undici\lib\web\fetch\index.js:237:16)
+      at C:\Users\LOQ\Documents\digital boy\node_modules\undici\lib\web\fetch\index.js:1081:19
+      at C:\Users\LOQ\Documents\digital boy\node_modules\undici\index.js:157:7
+      at async fetch5 (C:\Users\LOQ\Documents\digital boy\node_modules\miniflare\dist\src\index.js:59000:20)
+      at async _Miniflare.dispatchFetch (C:\Users\LOQ\Documents\digital boy\node_modules\miniflare\dist\src\index.js:89442:22)
+      at async file:///C:/Users/LOQ/Documents/digital%20boy/node_modules/@cloudflare/vite-plugin/dist/index.mjs:34226:19
+3:45:09 PM [vite] (client) [console.error] [vinext] RSC HMR error: Error: Connection closed.
+    at close (http://localhost:3000/node_modules/.vite/deps/react-server-dom-webpack_client__browser.js?v=23a05a7f:2364:36)
+    at progress (http://localhost:3000/node_modules/.vite/deps/react-server-dom-webpack_client__browser.js?v=23a05a7f:2437:28)
+3:45:12 PM [vite] (rsc) warning: client component dependency is inconsistently optimized. It's recommended to add the dependency to 'optimizeDeps.exclude'.
+  Plugin: rsc:use-client
+  File: C:/Users/LOQ/Documents/digital boy/node_modules/lucide-react/dist/esm/Icon.mjs?v=f2e9a830
+3:45:28 PM [vite] (rsc) warning: client component dependency is inconsistently optimized. It's recommended to add the dependency to 'optimizeDeps.exclude'.
+  Plugin: rsc:use-client
+  File: C:/Users/LOQ/Documents/digital boy/node_modules/lucide-react/dist/esm/context.mjs?v=f2e9a830

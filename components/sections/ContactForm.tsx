@@ -31,22 +31,27 @@ export function ContactForm() {
       return;
     }
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(parsed.data),
-    });
-    const data = (await response.json()) as { message?: string };
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+      const data = (await response.json()) as { message?: string };
 
-    if (!response.ok) {
+      if (!response.ok) {
+        setFormState("error");
+        setResponseMessage(data.message || "Please check the form and try again.");
+        return;
+      }
+
+      setFormState("success");
+      setResponseMessage(data.message || "Thank you. Your message has been received.");
+      reset();
+    } catch {
       setFormState("error");
-      setResponseMessage(data.message || "Please check the form and try again.");
-      return;
+      setResponseMessage("The form could not connect to the email service. Please try again or email us directly.");
     }
-
-    setFormState("success");
-    setResponseMessage(data.message || "Thank you. Your message has been received.");
-    reset();
   }
 
   return (

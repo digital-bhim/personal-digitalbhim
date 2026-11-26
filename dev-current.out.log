@@ -1,0 +1,30 @@
+
+> site-creator-vinext-starter@0.1.0 dev
+> vinext dev
+
+
+  vinext dev  (Vite 8.0.13)
+
+Using secrets defined in .env.local
+  ➜  Local:   http://localhost:3000/
+  ➜  Debug:   http://localhost:3000/__debug
+ GET / 200 in 5.6s (compile: 1795351391.0s, render: 5.6s)
+ GET / 200 in 107ms (compile: 1795351391.0s, render: 70ms)
+3:45:09 PM [vite] .env.local changed, restarting server...
+3:45:09 PM [vite] (rsc) hmr update /app/globals.css
+3:45:09 PM [vite] (client) hmr update /app/globals.css?direct
+3:45:09 PM [vite] (rsc) hmr update /@id/__x00__virtual:vinext-rsc-entry, /app/globals.css
+3:45:09 PM [vite] (ssr) page reload data/site.ts
+3:45:09 PM [vite] (client) hmr update /app/globals.css?direct, /components/layout/Header.tsx, /components/sections/ContactForm.tsx
+[vite] program reload
+3:45:09 PM [vite] (rsc) hmr update /@id/__x00__virtual:vinext-rsc-entry, /app/globals.css
+3:45:09 PM [vite] (client) hmr update /app/globals.css?direct
+Using secrets defined in .env.local
+ GET /?_rsc 500 in 316ms
+3:45:28 PM [vite] server restarted.
+ GET / 200 in 7.0s (compile: 1795351391.0s, render: 6.9s)
+3:45:49 PM [vite] (rsc) hmr update /app/globals.css
+3:45:49 PM [vite] (client) hmr update /app/globals.css?direct
+ POST /api/contact 400 in 215ms
+ POST /api/contact 200 in 929ms
+ POST /api/contact 200 in 614ms

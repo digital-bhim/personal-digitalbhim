@@ -30,10 +30,10 @@ test("server-renders the portfolio home page", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Bhim Tamang \| AI Marketing Expert and Consultant<\/title>/i);
-  assert.match(html, /Grow Your Business Smarter with AI-Powered Marketing/);
-  assert.match(html, /mail@digitalbhim\.com/);
-  assert.match(html, /Available for selected projects/);
-  assert.match(html, /Sample testimonial placeholder/);
+  assert.match(html, /Turn attention into/);
+  assert.match(html, /digitaltamang51@gamil\.com/);
+  assert.match(html, /One partner/);
+  assert.match(html, /Ideas designed for real-world momentum/);
   assert.doesNotMatch(html, /lorem ipsum/i);
   assert.doesNotMatch(html, /codex-preview|Building your site|react-loading-skeleton/i);
 });
@@ -50,7 +50,7 @@ test("keeps editable data and placeholder safeguards in source", async () => {
   assert.match(dataFile, /Sample testimonial placeholder/);
   assert.match(readme, /Replace them with verified client-approved information/);
   assert.match(apiRoute, /contactSchema\.safeParse/);
-  assert.match(apiRoute, /RESEND_API_KEY/);
+  assert.match(apiRoute, /https:\/\/formsubmit\.co\/ajax\//);
 });
 
 test("server-renders a project detail page", async () => {

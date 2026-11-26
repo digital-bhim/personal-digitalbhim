@@ -11,6 +11,7 @@ export default function ServicesPage() {
   return (
     <section className="section shell page-top">
       <SectionHeading
+        centered
         eyebrow="Services"
         title="AI-powered marketing services for practical business growth."
         text="Start with a single service or combine strategy, content, ads, and automation into one focused growth plan."
